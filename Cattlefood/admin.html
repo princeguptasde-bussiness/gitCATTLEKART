@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CattleKart — Shop Owner Orders Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="store-brand">
+        <span class="store-logo-mark">CK</span>
+        <span class="store-logo-text">
+          <strong>CattleKart</strong>
+          <small>Owner Orders Panel</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="topbar-btn">← Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 1.5rem; margin-bottom: 3rem;">
+    <!-- PIN Unlock Card -->
+    <section class="admin-card admin-login-card" id="pinCard">
+      <h1 style="margin-top:0; font-size:1.35rem;">Shop Owner Orders &amp; Status</h1>
+      <p style="color:var(--text-muted); font-size:0.9rem;">
+        Enter your Shop PIN (set as <code>ADMIN_PIN</code> in Google Apps Script, default <code>1234</code>) to view incoming customer orders and update their delivery status.
+      </p>
+      <form id="pinForm" class="checkout-form" style="margin-top:1rem;">
+        <label>
+          Shop Owner PIN
+          <input type="password" id="adminPinInput" required placeholder="Enter PIN (default 1234)" autocomplete="off" />
+        </label>
+        <button type="submit" class="btn btn-primary full-width" id="unlockBtn">VIEW ORDERS</button>
+      </form>
+      <p id="pinError" style="color:#dc2626; font-size:0.85rem; font-weight:600; margin-top:0.75rem;"></p>
+    </section>
+
+    <!-- Orders Dashboard -->
+    <section id="dashboardSection" hidden>
+      <div class="admin-stats-grid" id="adminStatsGrid"></div>
+
+      <div class="admin-card" style="margin-top:1rem;">
+        <div class="sort-bar" style="margin-bottom:1rem;">
+          <div class="sort-tabs" id="adminStatusTabs">
+            <span class="sort-label">Filter Status:</span>
+            <button type="button" class="sort-tab active" data-status="all">All</button>
+            <button type="button" class="sort-tab" data-status="New">New</button>
+            <button type="button" class="sort-tab" data-status="Confirmed">Confirmed</button>
+            <button type="button" class="sort-tab" data-status="Out for Delivery">Out for Delivery</button>
+            <button type="button" class="sort-tab" data-status="Delivered">Delivered</button>
+            <button type="button" class="sort-tab" data-status="Cancelled">Cancelled</button>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-primary" id="refreshOrdersBtn">↻ Refresh Orders</button>
+            <button type="button" class="btn btn-outline" id="lockBtn">Lock</button>
+          </div>
+        </div>
+
+        <div id="adminOrdersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
